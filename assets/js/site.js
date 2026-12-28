@@ -6,29 +6,6 @@ function setNavHeight() {
 setNavHeight();
 window.addEventListener('resize', setNavHeight);
 
-/* ── Cursor ── */
-const curDot = document.getElementById('cur-dot');
-const curTrail = document.getElementById('cur-trail');
-let mx = -200, my = -200, tx = -200, ty = -200;
-
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  curDot.style.left = mx + 'px'; curDot.style.top = my + 'px';
-});
-
-(function animTrail() {
-  tx += (mx - tx) * 0.1; ty += (my - ty) * 0.1;
-  curTrail.style.left = tx + 'px'; curTrail.style.top = ty + 'px';
-  requestAnimationFrame(animTrail);
-})();
-
-
-document.querySelectorAll('a,button,.project-card,.exp-row,.mde-card,.edu-activity-row').forEach(el => {
-  el.addEventListener('mouseenter', () => document.body.classList.add('cur-hover'));
-  el.addEventListener('mouseleave', () => document.body.classList.remove('cur-hover'));
-});
-
-
 /* ── URL deep-linking ── */
 const sectionBase = { exp: '#experience', proj: '#projects', edu: '#education' };
 const typeToUrl = { exp: 'experience', proj: 'project', edu: 'education' };

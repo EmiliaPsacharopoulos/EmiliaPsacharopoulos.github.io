@@ -19,7 +19,7 @@ _data/
   personal.yml        # name, tagline, bio, resume URL, social links
 assets/
   css/style.css       # all styles
-  js/site.js          # modal system, URL routing, cursor, nav
+  js/site.js          # modal system, URL routing, nav
 _layouts/
   default.html        # base HTML layout
 _includes/

@@ -1,4 +1,4 @@
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; cursor: none !important; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
   --ink: #1a1a2e;
@@ -9,24 +9,6 @@
   --muted: #6b6760;
   --accent: #c43e28;
 }
-
-/* ── Cursor ── */
-#cur-dot {
-  position: fixed; width: 7px; height: 7px;
-  background: var(--teal); border-radius: 50%;
-  pointer-events: none; z-index: 99999;
-  transform: translate(-50%,-50%);
-}
-#cur-trail {
-  position: fixed; width: 28px; height: 28px;
-  border-radius: 50%; border: 1.5px solid var(--teal);
-  pointer-events: none; z-index: 99998;
-  transform: translate(-50%,-50%);
-  opacity: 0.4;
-  transition: border-color .2s, opacity .2s, width .22s, height .22s, border-style .2s;
-}
-body.cur-hover #cur-dot { width: 5px; height: 5px; }
-body.cur-hover #cur-trail { width: 40px; height: 40px; opacity: 0.2; border-style: dashed; }
 
 /* ── Base ── */
 body {
@@ -868,7 +850,6 @@ a.modal-subtitle-company:hover { color: var(--teal); }
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: none !important;
   transition: background 0.18s, border-color 0.18s;
 }
 .modal-carousel-btn:hover {
@@ -1178,6 +1159,10 @@ a.modal-subtitle-company:hover { color: var(--teal); }
   /* global h2 provides font-family */
   font-size: 1.3rem; font-weight: 400;
   color: var(--ink); margin: 2rem 0 0.75rem; letter-spacing: -0.01em;
+}
+.note-post-body h3 {
+  font-size: 1.05rem; font-weight: 600;
+  color: var(--teal); margin: 1.5rem 0 0.5rem;
 }
 .note-post-body a {
   color: var(--teal); text-decoration: none;
