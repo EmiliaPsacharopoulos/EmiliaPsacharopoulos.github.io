@@ -14,7 +14,7 @@ blog posts, or any other text on the site.
   processing." Don't assume the reader knows acronyms or field-specific vocabulary.
 - **Active construction is the default.** "I built," "I chose," "I added." Not "the curriculum
   pushed me" or "Michigan gave me."
-- **No passive voice in any non-blog content.** Every sentence must have a clear human subject
+- **No passive voice, in any content, including blog posts and diagram labels.** Every sentence must have a clear human subject
   performing the action. "Implementation ran," "the feature was built," "this was done" are all
   passive and must be rewritten. If you catch yourself writing a noun as the subject of an action
   a person took, rewrite it with "I" as the subject.
@@ -101,3 +101,68 @@ finalizing any piece:
 
   This is the target voice: warm, specific, personal, no performance. Use it to calibrate tone
   before drafting.
+
+---
+
+## Blog Posts
+
+Apply these to every blog post. Before showing any change, reread the whole post and every diagram against this list.
+
+### Voice
+- Write the way the author would say it out loud. When she has already said a point, use her wording and fix only grammar. Do not add ideas, claims, or framing sentences of your own.
+- No punchy, snappy, or dramatic sentences that sound clever but add no information.
+- No sweeping, generic statements about people or the industry to round off a paragraph. End on something specific to the work.
+- State what is happening as fact, not as a personal opinion ("I think of it as...").
+- Use plain words and clear subjects. Every sentence says who does what, and "it" or "these" must have an obvious referent. No figurative or riddle-like phrasing, and no idioms such as "out of the box."
+- No swear words, crude words, or slang of any kind.
+
+### Sentences and paragraphs
+- No choppy writing: connect related ideas so each paragraph flows.
+- Do not start sentences with "It," "That," "This," "These," or "That [noun]." Name the subject.
+- Vary sentence structure across the whole piece. Do not lean on one pattern, such as "If x, then y," "For X, that means Y," or "X means A, B, and C."
+- Do not overcorrect by chaining clauses into one long or disjointed sentence.
+- No massive paragraphs, and no one-sentence paragraphs (a line introducing a list is fine). Aim for 2 to 4 sentences.
+- Every paragraph makes a point, and every sentence in it serves that point. Within a paragraph, the point does not have to come first.
+- Do not jump between ideas. Say how one leads to the next.
+- Be specific. Spell out what a general term such as "risk" or "impact" means where it appears.
+- Do not keep repeating the same key phrase.
+- Define real jargon at first use, but skip definitions of things the reader obviously knows.
+
+### Context and examples
+- Assume the reader does not know the author's company or project. Explain what it does before using its terms or examples.
+- Do not lean on one example. Show the range of cases, and keep odd or narrow examples out of general points.
+- Do not link to, name, or reuse the wording of an outside article or former employer unless the author asks.
+- Never invent numbers or facts. Label illustrative examples as illustrative.
+
+### Structure
+- Open with the point of the piece, and lead from it into the rest.
+- The whole piece must read coherently from top to bottom. Every paragraph, and every sentence within it, flows from the one before and sits where it makes sense.
+- Introduce something before referring to it, including tools, terms, and anything shown in a diagram.
+- Each idea appears once, in the section where it belongs. Do not tack a stray paragraph onto the end of a section.
+
+### Diagrams
+- Use a diagram for anything hard to explain in words alone: a process or loop, a before and after, a comparison, a structure with several parts, or a mapping from inputs to results.
+- Introduce each diagram's context in the text above it.
+- Follow a diagram with text that explains it or draws out its point. If the only possible text would restate the diagram, add nothing, even when the diagram then ends the section.
+- Keep diagrams consistent with the text and with each other: same terms, same steps.
+- Make compared sides parallel: cover the same activities on both.
+- Number or order steps the way they actually happen.
+- Show only points that serve the comparison.
+
+### Editing
+- Fix a problem across the whole piece, not only in the sentence the author quotes.
+- Never restructure or cut the author's points without saying so.
+- Don't announce a diagram ("The diagram below shows..."). Give the context and let the figure follow.
+- Make sure every pronoun has a clear referent. Name the thing when "it" or "them" could confuse.
+- When a process was a problem, say so directly and give the reasons.
+- When the author gives a real estimate (time, size), use it in place of words like "significantly."
+- Match each heading to everything under it, and keep different activities (such as implementing and reviewing) in separate sections, with the problems before the fixes.
+- In a before-after diagram, make the main difference visible at a glance.
+- Write diagram titles and labels that make sense without the surrounding text.
+- Include an example only if it adds something the prose does not already say.
+- Do not use "shape" as a verb.
+- Describe the author's own work modestly, around what it does for the team. Avoid wording that sounds arrogant or self-centered.
+- Do not open a paragraph with a short headline-style sentence that only announces the topic. Start with the actual point.
+- Do not open a sentence with a descriptive phrase before its subject ("Built on X, the system..."). Start with who or what, then describe it.
+- When referring to the context agents get, always call it "the repo's context."
+- Avoid figures of speech and stiff phrasing ("matters more than," "took the brunt," "surfacing," "carried into"). Say the literal thing.
