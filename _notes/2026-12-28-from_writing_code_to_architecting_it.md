@@ -85,7 +85,7 @@ Code quality is subjective, but when the existing code does not match how our te
 
 ## Giving agents specific directions
 
-To fix this, I am building this system of guardrails into the repo's context in a way that is highly efficient and easy for AI agents to digest, and the team gives feedback on each area of the coding standards in reviews. The work falls into three areas, one for each stage of a feature.
+To fix this, I am building a system of guardrails into the repo's context in a way that is highly efficient and easy for AI agents to digest, and the team gives feedback on each area of the coding standards in reviews. The work falls into three areas, one for each stage of a feature.
 
 <figure>
   <img src="/assets/images/notes/overview.png" alt="One feature moves from design (collaboration: agents surface decisions and diagrams show the design) to build (correctness: skills, rules, documentation, and an auto-reviewer) to merge (safety: security skills and QA testing app)">
