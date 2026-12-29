@@ -10,7 +10,7 @@ description: "How my team added directions for AI coding agents to our repositor
 AI coding agents can now build software very quickly. To keep up with their rapid output, software engineers across the industry are shifting from programming alongside a single AI agent to leading a team of AI programmers as code architects. In this article, I explain how my team and I have been making that shift so that we can work as efficiently as possible with agents.
 
 <figure>
-  <img src="/assets/images/notes/role_shift.png" alt="The software development process before and after the shift. A programmer with an AI agent plans briefly, guides implementation, and checks and fixes thousands of lines in self-review, then waits through a peer review that takes by far the longest. A code architect with a team of AI programmers spends time planning while agents implement, then reviews their own work at the system level before another engineer does the same. The second process takes much less time than the first.">
+  <img src="/assets/images/notes/role_shift.png" alt="The software development process before and after the shift. A programmer with an AI agent plans by reading a lot of text or code, guides implementation, and checks and fixes thousands of lines in self-review, then waits through a peer review that takes by far the longest. A code architect with a team of AI programmers spends time planning while agents implement, then reviews their own work at the system level before another engineer does the same. The second process takes much less time than the first.">
   <figcaption>The new process is much faster, with more time spent planning and less time spent reviewing</figcaption>
 </figure>
 
@@ -22,7 +22,7 @@ Before we added specific directions for agents to our existing repository, worki
 
 ### While communicating with an agent
 
-Agent replies were often verbose, did not answer the question, and did not ask the right questions. Engineers also did not control certain decisions, and only found out what the agent had decided later, when they saw its output. Understanding an agent's work took a long time as well, because it meant reading thousands of lines of code changes.
+Agent replies were often verbose, did not answer the question, and did not ask the right questions. Engineers also did not control certain decisions, and only found out what the agent had decided later, when they saw its output. Communicating with an agent was really difficult, because we basically needed to read a ton of text or code to understand what was going on.
 
 ### While implementing with an agent
 
@@ -78,7 +78,7 @@ Code quality is subjective, but when the existing code does not match how our te
 
 <figure>
   <img src="/assets/images/notes/refactor_choice.png" alt="Two ways to build feature C when features A and B already exist and C needs similar logic. Only adding leaves features A and B as they are, with three copies of similar logic to maintain. Refactoring first moves the logic into one shared piece that all three features use">
-  <figcaption>Illustrative example: the choice we face with each new feature</figcaption>
+  <figcaption>Illustrative example: one of many choices we could face with a new feature</figcaption>
 </figure>
 
 ---
