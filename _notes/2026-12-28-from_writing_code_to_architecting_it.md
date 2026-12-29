@@ -102,14 +102,14 @@ Agents like Claude can already read the files in the repository, but they become
 
 With all three in the repository, every engineer's agent follows things like our architecture, database design decisions, and security requirements on every task, and nobody has to retype or remember them for each task. Every agent works to the same standards, so there is no inconsistency between engineers.
 
-The repo's context also keeps improving, because when we find a gap or settle an unclear rule in a PR, we update the rule in the same change. My computer also automatically records the decisions I make with agents while implementing or reviewing, and I group those decisions by topic into PRs.
+The repo's context also keeps improving, because when we find a gap or settle an unclear rule in a PR, we update the rule in the same change. I also set up my personal Claude skills to automatically record the decisions I make with agents while implementing or reviewing, with the goal of improving the system over time for better results, and I group those decisions by topic into PRs.
 
 <figure>
   <img src="/assets/images/notes/customization_loop.png" alt="I explain context and correct agents in chats, my computer records the updates, I group them by topic into a pull request that strengthens skills, rules, or documentation, and every engineer's agent reads them on its next task">
   <figcaption>How a correction in one chat reaches every engineer's agent</figcaption>
 </figure>
 
-Each update also means one less decision for a developer, because the agent knows the answer and applies it. I release at least five of these updates every week. I decided to put a lot of my time into this work because it makes every engineer's agent better and the entire team more efficient and safer.
+Each update also means one less decision for a developer, because the agent knows the answer and applies it. I release at least five PRs every week, each targeting one specific area: a batch of standards updates, or a new set of skills aimed at fixing a weakness I noticed in reviews or implementation. I decided to put a lot of my time into this work because it makes every engineer's agent better and the entire team more efficient and safer.
 
 ### Collaboration
 
@@ -134,11 +134,11 @@ We can use these diagrams to design a feature before an agent spends a lot of ti
 
 Software engineering is incredibly subjective, and engineers can approach any given problem in thousands of ways. Our coding standards dramatically cut down the number of solutions an agent can choose from, so the agent is far more likely to write correct code: code that fits our architecture and follows good software engineering practices. We keep the standards in our skills, rules, and documentation, which also point agents to existing code they can reuse.
 
-Reviewing takes far less time than it used to, but it is still our biggest bottleneck, and shared standards cut down that time in two ways. An auto-reviewer checks each PR against the standards before a person looks, and every human reviewer now works from the same expectations.
+Reviewing takes far less time than it used to, and shared standards cut down that time in two ways. An auto-reviewer checks each PR against the standards before a person looks, and every human reviewer now works from the same expectations.
 
 ### Safety
 
-Before we merge a change, we check whether the change is secure and whether the feature does what it should. For security, I made a set of safety skills to comply with HIPAA, restrict data access as tightly as possible, and implement role-based access control (RBAC, where a person's role decides what they can see and do) on every service that reads or writes data. They draw on free resources from OWASP (the Open Worldwide Application Security Project). Another set of skills uses common hacking tactics against our development system and blocks a PR from merging if a new entry point exposes a critical flaw.
+Before we merge a change, we check whether the change is secure and whether the feature does what it should. For security, I made a set of safety skills to comply with HIPAA, restrict data access as tightly as possible, and implement role-based access control (RBAC, where a person's role decides what they can see and do) on every service that reads or writes data. They draw on free resources from OWASP (the Open Worldwide Application Security Project). Another set of skills uses common hacking tactics against our development environment on the given PR and blocks it from merging if a new entry point exposes a critical flaw.
 
 We usually check that a feature does what it should with unit tests and end-to-end tests in Playwright (a tool that drives a browser). Their weakness is that we pick the scenarios we expect to see and write stand-in responses (stubs) ourselves, so the tests do not cover the whole feature.
 
