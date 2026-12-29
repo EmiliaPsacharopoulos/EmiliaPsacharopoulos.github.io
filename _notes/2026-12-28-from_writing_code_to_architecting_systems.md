@@ -11,7 +11,7 @@ AI coding agents can now build software very quickly. To keep up with their rapi
 
 <figure>
   <img src="/assets/images/notes/role_shift.png" alt="The software development process before and after the shift. A programmer with an AI agent plans briefly, guides implementation, and checks and fixes thousands of lines in self-review, then waits through a peer review that takes by far the longest. A code architect with a team of AI programmers spends time planning while agents implement, then reviews their own work at the system level before another engineer does the same. The second process takes much less time than the first.">
-  <figcaption>The new process is much faster, and the engineer's time moves to planning and reviewing</figcaption>
+  <figcaption>The new process is much faster, with more time spent planning and less time spent reviewing</figcaption>
 </figure>
 
 ---
@@ -162,6 +162,6 @@ Together, these checks cover each step from writing code to the decision to merg
 
 ## Results for our team
 
-Over the last two or three months, the time we need to produce and review work has dropped significantly, and our output has increased dramatically. A single PR of several thousand lines used to take us one to three days to implement and review, and now we finish one in only a handful of hours.
+Over the last two or three months, the time we need to produce and review work has dropped significantly, and our output has increased dramatically. A single PR of several thousand lines used to take us one to three days to implement and review, and now we finish one in only a handful of hours. When I do occasionally read the code closely, I cannot tell the difference in quality from when we reviewed every line, which means the guardrails are holding.
 
 The rules, skills, and documentation increased the trust we can place in code that AI produces, so we don't need to read code changes line by line in detail anymore. I highly recommend the same process to other engineering teams.
