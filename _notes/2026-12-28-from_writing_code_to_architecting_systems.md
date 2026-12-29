@@ -162,6 +162,6 @@ Together, these checks cover each step from writing code to the decision to merg
 
 ## Results for our team
 
-Over the last two or three months, the time we need to produce and review work has dropped significantly, and our output has increased dramatically. A single PR of several thousand lines used to take us one to three days to implement and review, and now we finish one in only a handful of hours. When I do occasionally read the code closely, I cannot tell the difference in quality from when we reviewed every line, which means the guardrails are holding.
+Over the last two or three months, the time we need to produce and review work has dropped significantly, and our output has increased dramatically. A single PR of several thousand lines used to take us one to three days to implement and review, and now we finish one in only a handful of hours. When I do occasionally read the code closely, I cannot tell the difference in quality from when we reviewed every line, which means the guardrails are working.
 
 The rules, skills, and documentation increased the trust we can place in code that AI produces, so we don't need to read code changes line by line in detail anymore. I highly recommend the same process to other engineering teams.
