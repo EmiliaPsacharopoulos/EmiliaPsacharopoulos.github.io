@@ -105,7 +105,7 @@ With all three in the repository, every engineer's agent follows things like our
 The repo's context also keeps improving, because when we find a gap or settle an unclear rule in a PR, the system automatically updates the rule in the same change. I also set up my personal Claude skills to automatically record the decisions I make with agents while implementing or reviewing, with the goal of improving the system over time for better results, and I group those decisions by topic into PRs on a weekly basis.
 
 <figure>
-  <img src="/assets/images/notes/customization_loop.png" alt="I explain context and correct agents in chats, my computer records the updates, I group them by topic into a pull request that strengthens skills, rules, or documentation, another engineer reviews it, and once it merges every engineer's agent reads them on its next task">
+  <img src="/assets/images/notes/customization_loop.png" alt="I explain context and correct agents in chats, my computer records the updates, I group them by topic into a pull request, another engineer reviews it, and once merged the update to skills, rules, or documentation applies to everyone, so every engineer's agent reads it on its next task">
   <figcaption>How a correction in one chat reaches every engineer's agent</figcaption>
 </figure>
 
@@ -113,11 +113,11 @@ Each update also means one less decision for a developer, because the agent know
 
 ### Collaboration
 
-Releasing features fast depends on good communication between engineers and agents. I fixed the long and unhelpful replies by writing down the interaction style our agents must use with us. Each engineer on the team has their own custom style; here are a few examples from mine:
+Releasing features fast depends on good communication between engineers and agents. I fixed the long and unhelpful replies by writing down my own interaction style for my agents. Each engineer on the team has their own custom style; here are a few examples from mine:
 
 - Lead with the point, then explain it.
 - Include only what answers the question, without padding or a restatement of what we asked.
-- Point out weak spots in a plan instead of going along with it, and when asked for an opinion, give the best argument against it too.
+
 
 To put engineers back in control of the decisions agents make, I changed our Claude agents to list the major engineering and product decisions before they implement a feature, presenting at least two reasonable options per decision as a starting point, and again afterward. The first list lets us change a decision we disagree with before the agent builds on it, and the second shows us what the agent decided while implementing.
 
