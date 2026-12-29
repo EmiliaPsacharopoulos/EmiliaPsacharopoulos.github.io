@@ -113,7 +113,7 @@ Each update also means one less decision for a developer, because the agent know
 
 ### Collaboration
 
-Releasing features fast depends on good communication between engineers and agents. I fixed the long and unhelpful replies by writing down the interaction style our agents must use with us, including instructions like these:
+Releasing features fast depends on good communication between engineers and agents. I fixed the long and unhelpful replies by writing down the interaction style our agents must use with us. Each engineer on the team has their own custom style; here are a few examples from mine:
 
 - Lead with the point, then explain it.
 - Include only what answers the question, without padding or a restatement of what we asked.
