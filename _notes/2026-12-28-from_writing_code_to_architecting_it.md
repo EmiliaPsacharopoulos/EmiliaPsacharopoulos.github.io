@@ -121,7 +121,7 @@ Releasing features fast depends on good communication between engineers and agen
 
 To put engineers back in control of the decisions agents make, I changed our Claude agents to list the major engineering and product decisions before they implement a feature, presenting at least two reasonable options per decision as a starting point, and again afterward. The first list lets us change a decision we disagree with before the agent builds on it, and the second shows us what the agent decided while implementing.
 
-To help us understand code faster, I made a diagramming skill that picks the right style out of about ten to explain code visually. I tell agents to use it whenever a diagram or table would explain something faster than paragraphs, as in this example of a payment handled by Stripe, a payment service.
+To help us understand code faster, I made a diagramming skill that picks from ten diagram styles I identified as useful for visualizing engineering architectures and product behaviors. I tell agents to use it whenever a diagram or table would explain something faster than paragraphs, as in this example of a payment handled by Stripe, a payment service.
 
 <figure>
   <img src="/assets/images/notes/scenario_mapping.png" alt="A diagram showing three payment results from Stripe, what our API returns for each, and what the user sees">
