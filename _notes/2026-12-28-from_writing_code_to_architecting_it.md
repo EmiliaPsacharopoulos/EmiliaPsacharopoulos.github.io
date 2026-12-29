@@ -62,7 +62,7 @@ A software team can only ship faster if its engineers work as code architects wh
   <figcaption>Both options end with engineers reading less code</figcaption>
 </figure>
 
-I did not want our codebase to lose its high quality just because we needed to ship faster. If we had stopped reading code with nothing else in place, there would have been serious risks (described below). I started building the second option while simultaneously doing my job of designing and delivering features and reviewing my teammates' work.
+I did not want our codebase to lose its high quality just because we needed to ship faster. If we had stopped reading code with nothing else in place, there would have been serious risks (described below). Over the course of several months, I started building the second option while simultaneously doing my job of designing and delivering features and reviewing my teammates' work.
 
 ---
 
