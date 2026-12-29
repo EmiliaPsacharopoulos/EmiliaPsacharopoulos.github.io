@@ -138,7 +138,7 @@ Apply these to every blog post. Before showing any change, reread the whole post
 - Open with the point of the piece, and lead from it into the rest.
 - The whole piece must read coherently from top to bottom. Every paragraph, and every sentence within it, flows from the one before and sits where it makes sense.
 - Introduce something before referring to it, including tools, terms, and anything shown in a diagram.
-- Each idea appears once, in the section where it belongs. Do not tack a stray paragraph onto the end of a section.
+- Each idea appears once (DRY), in the section where it belongs, and prose never repeats what a diagram already shows. Do not tack a stray paragraph onto the end of a section.
 
 ### Diagrams
 - Use a diagram for anything hard to explain in words alone: a process or loop, a before and after, a comparison, a structure with several parts, or a mapping from inputs to results.
@@ -164,5 +164,7 @@ Apply these to every blog post. Before showing any change, reread the whole post
 - Describe the author's own work modestly, around what it does for the team. Avoid wording that sounds arrogant or self-centered.
 - Do not open a paragraph with a short headline-style sentence that only announces the topic. Start with the actual point.
 - Do not open a sentence with a descriptive phrase before its subject ("Built on X, the system..."). Start with who or what, then describe it.
-- When referring to the context agents get, always call it "the repo's context."
+- When referring to the context agents get, always call it "the repo's context," never "customization."
 - Avoid figures of speech and stiff phrasing ("matters more than," "took the brunt," "surfacing," "carried into"). Say the literal thing.
+- Say "ship faster," not "throughput."
+- Describe the team's earlier setup neutrally. Do not run it down.

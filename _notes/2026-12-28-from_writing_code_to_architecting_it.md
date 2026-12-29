@@ -4,36 +4,36 @@ title: "From Writing Code to Architecting It"
 date: 2026-12-28
 tag: engineering-process
 image: /assets/images/notes/role_shift.png
-description: "How my team set up our repository so that we can ship faster with AI coding agents without adding risk."
+description: "How my team added directions for AI coding agents to our repository so that we can ship faster without adding risk."
 ---
 
-AI coding agents have become so good at writing code that software teams can ship features far faster than before. To keep up with the pace of the output, software engineers are becoming code architects who lead a team of AI programmers, a big change from programming alongside a single AI agent. In this article, I explain the shift my team and I have been making so that we can work as efficiently as possible with agents.
+AI coding agents can now build software very quickly. To keep up with their rapid output, software engineers across the industry are shifting from programming alongside a single AI agent to leading a team of AI programmers as code architects. In this article, I explain how my team and I have been making that shift so that we can work as efficiently as possible with agents.
 
 <figure>
-  <img src="/assets/images/notes/role_shift.png" alt="The software development process before and after the shift. A programmer with an AI agent plans briefly, guides implementation, and faces an enormous review process, checking and fixing thousands of lines. A code architect with a team of AI programmers spends time planning and reviewing at the system level while agents implement. The second process takes much less time than the first.">
+  <img src="/assets/images/notes/role_shift.png" alt="The software development process before and after the shift. A programmer with an AI agent plans briefly, guides implementation, and checks and fixes thousands of lines in self-review, then waits through a peer review that takes by far the longest. A code architect with a team of AI programmers spends time planning while agents implement, then reviews their own work at the system level before another engineer does the same. The second process takes much less time than the first.">
   <figcaption>The new process is much faster, and the engineer's time moves to planning and reviewing</figcaption>
 </figure>
 
 ---
 
-## The bottlenecks we faced before
+## Why working with agents used to be slow
 
-Before we made any changes, working with AI had bottlenecks in communication, implementation, and PR review. I explain how we fixed all three [later in this article](#setting-up-our-repository-for-agents).
+Before we added specific directions for agents to our existing repository, working with them was slow in three places: communication, implementation, and PR review. I explain how we fixed all three [later in this article](#giving-agents-specific-directions).
 
 ### While communicating with an agent
 
-Poor communication with agents slowed down everything we did with them, because before we customized them, their replies were verbose, did not answer the question, and did not ask the right questions. Engineers also did not control certain decisions, and only found out what the agent had decided later, when they saw its output. Understanding code took a long time as well, because it meant reading thousands of lines of code changes.
+Agent replies were often verbose, did not answer the question, and did not ask the right questions. Engineers also did not control certain decisions, and only found out what the agent had decided later, when they saw its output. Understanding an agent's work took a long time as well, because it meant reading thousands of lines of code changes.
 
 ### While implementing with an agent
 
-My team makes major design decisions collectively at our desks and in meetings, and agents do not know what we discussed. Without any customization, an agent builds on wrong assumptions, and finding and fixing those assumptions took the vast majority of my days. I was stuck in the loop below, which is a very unenjoyable way to work.
+My team made major design decisions collectively at our desks and in meetings, and agents did not know what we discussed. Without that context, an agent built on wrong assumptions, and finding and fixing those assumptions took the vast majority of my days. I was stuck in the loop below, which was not an enjoyable way to work.
 
 <figure>
-  <img src="/assets/images/notes/review_cycle.png" alt="A stick figure in the middle of a loop: asking the agent for code, waiting, checking thousands of lines, fixing wrong assumptions, and explaining how we prefer to design strong software">
+  <img src="/assets/images/notes/review_cycle.png" alt="A stick figure in the middle of a loop: I asked the agent for code, waited, checked thousands of lines, fixed wrong assumptions, and explained how we preferred to design strong software">
   <figcaption>The cycle I kept repeating while implementing with an agent</figcaption>
 </figure>
 
-I went through this cycle for each part of every feature, giving the agent feedback on a git diff (the record of which lines changed) that could run to thousands of lines. Many of my corrections repeated things my team had already settled, such as the architecture we want to use for the codebase and how to make good database design decisions. Our coding standards were rudimentary and not nearly specific enough, so I had to type out the missing details in each fresh chat session.
+I went through this cycle for each part of every feature, giving the agent feedback on a git diff (the record of which lines changed) that could run to thousands of lines. Many of my corrections repeated things my team had already settled, such as the architecture we wanted to use for the codebase and how to make good database design decisions. Our written coding standards did not cover many details, such as which return types to use or whether to throw an error or log it, so I either typed those details into each fresh chat session while designing the code, or corrected the code when reviewing what I had implemented, which took a lot of time.
 
 <figure>
   <img src="/assets/images/notes/repeated_prompts.png" alt="Three chat sessions, each starting with the same long message about the architecture. The second leaves out return types and the third leaves out the rule about orchestrators">
@@ -44,48 +44,61 @@ Each developer on my team also gave their agent different instructions, which ma
 
 ### While reviewing each other's PRs
 
-Reviews of PRs between engineers had their own problems. Each reviewer had different expectations for what was acceptable to merge, preferred a different variation of the architecture, and looked for different things. The process was confusing and did not work for anyone, because implementers had to act on conflicting feedback.
+Reviews of PRs between engineers were really time consuming because our shared standards were incomplete and not thorough enough. Each reviewer had different expectations and looked for different things. Reviewers and implementers need to agree on at least a baseline. Without one, the patterns in our codebase could differ dramatically just by chance of who picked up a ticket and who reviewed the PR, and future agents would copy those patterns.
 
 <figure>
-  <img src="/assets/images/notes/review_conflicts.png" alt="One PR receives different feedback from three reviewers">
-  <figcaption>Illustrative example: conflicting feedback on one PR</figcaption>
+  <img src="/assets/images/notes/review_conflicts.png" alt="One PR with three possible reviews, depending on which single reviewer claims it first: no comments, an architecture restructure, or a change to null handling">
+  <figcaption>Illustrative example: one PR gets a different review depending on who claims it first</figcaption>
 </figure>
+
+---
+
+## Two ways to ship faster
+
+A software team can only ship faster if its engineers work as code architects who read less code and spend less time on low-level code functionality. A team can get there in one of two ways: simply stop reading code right away, or first improve how engineers work with agents and build guardrails that make reading less code safe.
+
+<figure>
+  <img src="/assets/images/notes/two_options.png" alt="Two routes to engineers reading less code. Option 1 goes straight there by not reading code, so code quality drops and we lose control. Option 2 builds guardrails first: we work better with our agents, agents follow our standards and checks catch bugs and security flaws.">
+  <figcaption>Both options end with engineers reading less code</figcaption>
+</figure>
+
+I did not want our codebase to lose its high quality just because we needed to ship faster. If we had stopped reading code with nothing else in place, there would have been serious risks (described below). I started building the second option while simultaneously doing my job of designing and delivering features and reviewing my teammates' work.
 
 ---
 
 ## The risks of reading less code
 
-I work on a team at a healthcare company, so simply skipping code review would be dangerous for us. We are also in the middle of replacing our old system, which runs on no-code platforms (tools for building apps without writing code). The old system stores data in an extremely confusing way that is highly delicate to work with when reading or writing data.
+I work on a team at a healthcare company, and we are in the middle of replacing our old system, which runs on no-code platforms (tools for building apps without writing code). The old system stores data in an extremely confusing way that is highly delicate to work with when reading or writing data.
 
 We have to move that data into a new system with a new data model (the way a system organizes its data). If our code loses records, copies details incorrectly, or mixes up which patient a record belongs to, a therapy session might get scheduled at the incorrect time or location, the record of a session we provided might not save, or a diagnosis could end up on the wrong patient's file.
 
-Without review, an AI agent could also produce code that illegally violates HIPAA or introduces a critical security flaw. We would merge that code into our codebase without knowing about the problem, and our users' data could be exposed.
+Left unattended without proper guidance, an AI agent could also produce code that illegally violates HIPAA or introduces a critical security flaw. Merging such code without reviewing it would be a serious risk, because the problem would go unnoticed and our users' data could be exposed.
 
-Code quality is subjective, but when the existing code does not match how our team prefers to design software, every new feature takes longer to add. We then have to decide whether to refactor (restructure) the existing code first or only add new code to it.
+Code quality is subjective, but when the existing code does not match how our team prefers to design software, every new feature takes longer to add because the implementer and the reviewer have more decisions to make for the same body of work. For example, if our coding standards are weak about code reuse, we end up with duplicate functionality for the same things, and every additional feature raises the question of whether to refactor (restructure) the duplicates now. Refactoring can be extremely time consuming, even with agents.
 
 <figure>
   <img src="/assets/images/notes/refactor_choice.png" alt="Two ways to build feature C when features A and B already exist and C needs similar logic. Only adding leaves features A and B as they are, with three copies of similar logic to maintain. Refactoring first moves the logic into one shared piece that all three features use">
   <figcaption>Illustrative example: the choice we face with each new feature</figcaption>
 </figure>
 
-When a new feature needs similar logic and we only add new code, we end up with several copies of similar code and have to update each one separately. If we refactor first, we move the shared code into one place, which can be extremely time consuming even with agents. To stop reading every line of code, we needed another way to catch three problems: bugs that damage data, security flaws, and code that ignores our design.
-
 ---
 
-## Setting up our repository for agents
+## Giving agents specific directions
 
-I have been strengthening our repository's infrastructure so that AI agents can operate more efficiently, and my teammates review all of the changes. The work falls into three areas, one for each stage of a feature.
+To fix this, I am building this system of guardrails into the repo's context in a way that is highly efficient and easy for AI agents to digest, and the team gives feedback on each area of the coding standards in reviews. The work falls into three areas, one for each stage of a feature.
 
 <figure>
   <img src="/assets/images/notes/overview.png" alt="One feature moves from design (collaboration: agents surface decisions and diagrams show the design) to build (correctness: skills, rules, documentation, and an auto-reviewer) to merge (safety: security skills and QA testing app)">
   <figcaption>The three areas of the work, from idea to customers</figcaption>
 </figure>
 
-### The customization behind all three
+### The repo's context behind all three
 
-Agents like Claude become far more powerful once we give them the repo's context, because otherwise an agent can only guess how our team builds software by looking at the surrounding code. We write the repo's context down in three forms: skills (procedures with ordered steps for a task), rules (standards the agent always follows), and documentation (background such as design docs and explanations of how the old no-code platforms work).
+Agents like Claude can already read the code around a task, but they become far more powerful once we give them specific directions about how our team builds software. We write those directions into the repo's context in three forms: skills (procedures with ordered steps for a task), rules (standards the agent always follows), and documentation (background such as design docs and explanations of how the old no-code platforms work).
 
-With all three in the repository, every engineer's agent follows things like our architecture, database design decisions, and security requirements on every task, and nobody has to retype them. Every agent now works to the same standards, no matter which developer is using it. The repo's context also keeps improving, because when we find a gap or settle an unclear rule in a PR, we update the rule in the same change. My computer also automatically records the decisions I make with agents while implementing or reviewing, and I group those decisions by topic into PRs.
+With all three in the repository, every engineer's agent follows things like our architecture, database design decisions, and security requirements on every task, and nobody has to retype them. Every agent now works to the same standards, no matter which developer is using it.
+
+The repo's context also keeps improving, because when we find a gap or settle an unclear rule in a PR, we update the rule in the same change. My computer also automatically records the decisions I make with agents while implementing or reviewing, and I group those decisions by topic into PRs.
 
 <figure>
   <img src="/assets/images/notes/customization_loop.png" alt="I explain context and correct agents in chats, my computer records the updates, I group them by topic into a pull request that strengthens skills, rules, or documentation, and every engineer's agent reads them on its next task">
@@ -102,7 +115,7 @@ Releasing features fast depends on good communication between engineers and agen
 - Include only what answers the question, without padding or a restatement of what we asked.
 - Point out weak spots in a plan instead of going along with it, and when asked for an opinion, give the best argument against it too.
 
-To put engineers back in control of those decisions, I changed our Claude agents to list the major engineering and product decisions before they implement a feature, and again afterward. The first list lets us change a decision we disagree with before the agent builds on it, and the second shows us what the agent decided while implementing.
+To put engineers back in control of the decisions agents make, I changed our Claude agents to list the major engineering and product decisions before they implement a feature, and again afterward. The first list lets us change a decision we disagree with before the agent builds on it, and the second shows us what the agent decided while implementing.
 
 To help us understand code faster, I made a diagramming skill that picks the right style out of about ten to explain code visually. I tell agents to use it whenever a diagram or table would explain something faster than paragraphs, as in this example of a payment handled by Stripe, a payment service.
 
@@ -115,14 +128,9 @@ We can use these diagrams to design a feature before an agent spends a lot of ti
 
 ### Correctness
 
-Software engineering is incredibly subjective, and engineers can approach any given problem in thousands of ways. Our coding standards dramatically cut down the number of solutions an agent can choose from, so the agent writes correct code: code that fits our architecture and follows good software engineering practices. We keep the standards in our skills, rules, and documentation, which also point agents to existing code they can reuse.
+Software engineering is incredibly subjective, and engineers can approach any given problem in thousands of ways. Our coding standards dramatically cut down the number of solutions an agent can choose from, so the agent is far more likely to write correct code: code that fits our architecture and follows good software engineering practices. We keep the standards in our skills, rules, and documentation, which also point agents to existing code they can reuse.
 
-Reviewing is the major bottleneck right now, and shared standards cut down the time we spend on it in two ways. An auto-reviewer checks each PR against the standards before a person looks, and any engineer can then do the human review.
-
-<figure>
-  <img src="/assets/images/notes/review_bottleneck.png" alt="When only two code owners can review, reviews are slow and the team merges few changes. When any engineer can review, reviews are quick and the team merges many more">
-  <figcaption>Illustrative example only: code review with two code owners, compared with any engineer reviewing</figcaption>
-</figure>
+Reviewing takes far less time than it used to, but it is still our biggest bottleneck, and shared standards cut down that time in two ways. An auto-reviewer checks each PR against the standards before a person looks, and every human reviewer now works from the same expectations.
 
 ### Safety
 
@@ -137,7 +145,7 @@ I made a QA (quality assurance) testing app for this. After a developer pushes a
   <figcaption>The steps in a test with stubs, compared with the steps in the QA testing app</figcaption>
 </figure>
 
-If our app fails to start or display, or fails to update data correctly, agents automatically change the code to debug the problem, so we do not merge changes that do not work. The QA app checks that a feature works at all, and it saves both the author and the reviewer from clicking through every scenario by hand. The QA app also tests every feature, so we cannot forget to check that a new change has not broken something that used to work.
+The QA app checks that a feature works at all, and it saves both the author and the reviewer from clicking through every scenario by hand. If our app fails to start or display, or fails to update data correctly, agents automatically change the code to debug the problem, and we will not merge a change if we find that it does not work.
 
 <figure>
   <img src="/assets/images/notes/safety_checks.png" alt="An agent builds with safety skills and opens a pull request. Security skills try hacking tactics and block the merge on a critical flaw, and the QA testing app comes up with scenarios, runs each one locally, and analyzes the output, before the merge decision. Anything to fix goes back to the agent">
