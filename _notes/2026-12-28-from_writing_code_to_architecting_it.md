@@ -128,7 +128,7 @@ To help us understand code faster, I made a diagramming skill that picks from te
   <figcaption>Illustrative example only: what a user might see for each result of a payment</figcaption>
 </figure>
 
-We can use these diagrams to design a feature before an agent spends a lot of time and money burning tokens coding a bad design. I also set up our PR descriptions to include diagrams, tables, and screenshots or recordings automatically, so the diagramming skill saves me hours in review as well as in design.
+We can use these diagrams to design a feature before an agent spends a lot of time and money burning tokens coding a bad design. I also set up our PR descriptions to include diagrams, tables, and screenshots or recordings automatically, so the diagramming skill saves all of us hours in review as well as in design.
 
 ### Correctness
 
