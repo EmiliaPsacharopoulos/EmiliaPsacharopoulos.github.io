@@ -134,7 +134,7 @@ We can use these diagrams to design a feature before an agent spends a lot of ti
 
 Software engineering is incredibly subjective, and engineers can approach any given problem in thousands of ways. Our coding standards dramatically cut down the number of solutions an agent can choose from, so the agent is far more likely to write correct code: code that fits our architecture and follows good software engineering practices. We keep the standards in our skills, rules, and documentation, which also point agents to existing code they can reuse.
 
-Reviewing takes far less time than it used to, and shared standards cut down that time in two ways. An auto-reviewer checks each PR against the standards before a person looks, and every human reviewer now works from the same expectations.
+To cut down on peer review time, an auto-reviewer checks each PR against the standards before a person looks, and every human reviewer works from the same expectations.
 
 ### Safety
 
