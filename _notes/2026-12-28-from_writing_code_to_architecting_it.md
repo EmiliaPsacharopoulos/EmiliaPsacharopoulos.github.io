@@ -26,7 +26,7 @@ Agent replies were often verbose, did not answer the question, and did not ask t
 
 ### While implementing with an agent
 
-My team made major design decisions collectively at our desks and in meetings, and agents did not know what we discussed. Without that context, an agent built on wrong assumptions, and finding and fixing those assumptions took the vast majority of my days. I was stuck in the loop below, which was not an enjoyable way to work.
+My team makes major design decisions collectively at our desks and in meetings, and agents did not know what we discussed. Without that context, an agent built on wrong assumptions, and finding and fixing those assumptions took the vast majority of my days. I was stuck in the loop below, which was not an enjoyable way to work.
 
 <figure>
   <img src="/assets/images/notes/review_cycle.png" alt="A stick figure in the middle of a loop: I asked the agent for code, waited, checked thousands of lines, fixed wrong assumptions, and explained how we preferred to design strong software">
