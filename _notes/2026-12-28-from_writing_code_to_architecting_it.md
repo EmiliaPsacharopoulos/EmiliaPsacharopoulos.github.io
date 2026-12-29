@@ -85,7 +85,7 @@ Code quality is subjective, but when the existing code does not match how our te
 
 ## Giving agents specific directions
 
-To fix this, I am building a system of guardrails into the repo's context in a way that is highly efficient and easy for AI agents to digest, which the team gives feedback on each area of the coding standards in reviews. The work falls into three areas: collaboration, correctness, and safety.
+To fix this, I am building a system of guardrails into the repo's context in a way that is highly efficient and easy for AI agents to digest. The work falls into three areas: collaboration, correctness, and safety.
 
 <figure>
   <img src="/assets/images/notes/overview.png" alt="One feature moves from design (collaboration: agents surface decisions and diagrams show the design) to build (correctness: skills, rules, documentation, and an auto-reviewer) to merge (safety: security skills and QA testing app)">
@@ -102,20 +102,20 @@ Agents like Claude can already read the files in the repository, but they become
 
 With all three in the repository, every engineer's agent follows things like our architecture, database design decisions, and security requirements on every task, and nobody has to retype or remember them for each task. Every agent works to the same standards, so there is no inconsistency between engineers.
 
-The repo's context also keeps improving, because when we find a gap or settle an unclear rule in a PR, we update the rule in the same change. I also set up my personal Claude skills to automatically record the decisions I make with agents while implementing or reviewing, with the goal of improving the system over time for better results, and I group those decisions by topic into PRs.
+The repo's context also keeps improving, because when we find a gap or settle an unclear rule in a PR, the system automatically updates the rule in the same change. I also set up my personal Claude skills to automatically record the decisions I make with agents while implementing or reviewing, with the goal of improving the system over time for better results, and I group those decisions by topic into PRs on a weekly basis.
 
 <figure>
   <img src="/assets/images/notes/customization_loop.png" alt="I explain context and correct agents in chats, my computer records the updates, I group them by topic into a pull request that strengthens skills, rules, or documentation, another engineer reviews it, and once it merges every engineer's agent reads them on its next task">
   <figcaption>How a correction in one chat reaches every engineer's agent</figcaption>
 </figure>
 
-Each update also means one less decision for a developer, because the agent knows the answer and applies it. I release at least five PRs every week, each targeting one specific area: a batch of standards updates, or a new set of skills aimed at fixing a weakness I noticed in reviews or implementation. I decided to put a lot of my time into this work because it makes every engineer's agent better and the entire team more efficient and safer.
+Each update also means one less decision for a developer, because the agent knows the answer and applies it. I release at least five PRs every week specifically for this, each targeting one specific area: a batch of standards updates, or a new set of skills aimed at fixing a weakness I noticed in reviews or implementation. I decided to put a lot of my time into this work because it makes every engineer's agent better and the entire team more efficient and safer.
 
 ### Collaboration
 
 Releasing features fast depends on good communication between engineers and agents. I fixed the long and unhelpful replies by writing down the interaction style our agents must use with us, including instructions like these:
 
-- Start with the result or recommendation, then explain it. Use full sentences and define any jargon, even if the reply gets a little longer.
+- Lead with the point, then explain it.
 - Include only what answers the question, without padding or a restatement of what we asked.
 - Point out weak spots in a plan instead of going along with it, and when asked for an opinion, give the best argument against it too.
 
