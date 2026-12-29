@@ -105,7 +105,7 @@ With all three in the repository, every engineer's agent follows things like our
 The repo's context also keeps improving, because when we find a gap or settle an unclear rule in a PR, the system automatically updates the rule in the same change. I also set up my personal Claude skills to automatically record the decisions I make with agents while implementing or reviewing, with the goal of improving the system over time for better results, and I group those decisions by topic into PRs on a weekly basis.
 
 <figure>
-  <img src="/assets/images/notes/customization_loop.png" alt="I explain context and correct agents in chats, my computer records the updates, I group them by topic into a pull request that updates skills, rules, or documentation, another engineer reviews it, and once merged the update applies to every engineer's agent on its next task">
+  <img src="/assets/images/notes/customization_loop.png" alt="I explain context and correct agents in chats, my computer records the updates, then for each topic, such as return type rules, I open a pull request that updates skills, rules, or documentation, another engineer reviews it, and once merged the update applies to every engineer's agent on its next task">
   <figcaption>How a correction in one chat reaches every engineer's agent</figcaption>
 </figure>
 
