@@ -16,7 +16,9 @@ AI coding agents have become so good at writing code that software teams can shi
 
 ---
 
-## The bottlenecks of working with AI
+## The bottlenecks we faced before
+
+Before we made any changes, working with AI had bottlenecks in communication, implementation, and PR review. I explain how we fixed all three [later in this article](#setting-up-our-repository-for-agents).
 
 ### While communicating with an agent
 
@@ -115,7 +117,7 @@ We can use these diagrams to design a feature before an agent spends a lot of ti
 
 Software engineering is incredibly subjective, and engineers can approach any given problem in thousands of ways. Our coding standards dramatically cut down the number of solutions an agent can choose from, so the agent writes correct code: code that fits our architecture and follows good software engineering practices. We keep the standards in our skills, rules, and documentation, which also point agents to existing code they can reuse.
 
-Reviewing is the major bottleneck right now, and shared standards cut down the time we spend on it in two ways. An auto-reviewer checks each PR against the standards before a person looks, and any engineer can then do the human review, so reviews do not have to wait for a few code owners (the engineers responsible for our standards).
+Reviewing is the major bottleneck right now, and shared standards cut down the time we spend on it in two ways. An auto-reviewer checks each PR against the standards before a person looks, and any engineer can then do the human review.
 
 <figure>
   <img src="/assets/images/notes/review_bottleneck.png" alt="When only two code owners can review, reviews are slow and the team merges few changes. When any engineer can review, reviews are quick and the team merges many more">
