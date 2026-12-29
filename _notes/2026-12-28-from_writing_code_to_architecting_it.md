@@ -1,6 +1,6 @@
 ---
 layout: note
-title: "From Writing Code to Architecting Systems"
+title: "From Writing Code to Architecting It"
 date: 2026-12-28
 tag: engineering-process
 image: /assets/images/notes/role_shift.png
