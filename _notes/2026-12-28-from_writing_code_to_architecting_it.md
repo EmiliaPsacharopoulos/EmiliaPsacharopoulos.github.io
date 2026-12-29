@@ -85,7 +85,7 @@ Code quality is subjective, but when the existing code does not match how our te
 
 ## Giving agents specific directions
 
-To fix this, I am building a system of guardrails into the repo's context in a way that is highly efficient and easy for AI agents to digest, and the team gives feedback on each area of the coding standards in reviews. The work falls into three areas, one for each stage of a feature.
+To fix this, I am building a system of guardrails into the repo's context in a way that is highly efficient and easy for AI agents to digest, which the team gives feedback on each area of the coding standards in reviews. The work falls into three areas: collaboration, correctness, and safety.
 
 <figure>
   <img src="/assets/images/notes/overview.png" alt="One feature moves from design (collaboration: agents surface decisions and diagrams show the design) to build (correctness: skills, rules, documentation, and an auto-reviewer) to merge (safety: security skills and QA testing app)">
@@ -94,9 +94,13 @@ To fix this, I am building a system of guardrails into the repo's context in a w
 
 ### The repo's context behind all three
 
-Agents like Claude can already read the code around a task, but they become far more powerful once we give them specific directions about how our team builds software. We write those directions into the repo's context in three forms: skills (procedures with ordered steps for a task), rules (standards the agent always follows), and documentation (background such as design docs and explanations of how the old no-code platforms work).
+Agents like Claude can already read the files in the repository, but they become far more powerful once we give them specific directions about how our team builds software. We write those directions into the repo's context in three forms:
 
-With all three in the repository, every engineer's agent follows things like our architecture, database design decisions, and security requirements on every task, and nobody has to retype them. Every agent now works to the same standards, no matter which developer is using it.
+- **Skills:** procedures with ordered steps for a task
+- **Rules:** standards the agent always follows
+- **Documentation:** background such as design docs and explanations of how the old no-code platforms work
+
+With all three in the repository, every engineer's agent follows things like our architecture, database design decisions, and security requirements on every task, and nobody has to retype or remember them for each task. Every agent works to the same standards, so there is no inconsistency between engineers.
 
 The repo's context also keeps improving, because when we find a gap or settle an unclear rule in a PR, we update the rule in the same change. My computer also automatically records the decisions I make with agents while implementing or reviewing, and I group those decisions by topic into PRs.
 
@@ -115,7 +119,7 @@ Releasing features fast depends on good communication between engineers and agen
 - Include only what answers the question, without padding or a restatement of what we asked.
 - Point out weak spots in a plan instead of going along with it, and when asked for an opinion, give the best argument against it too.
 
-To put engineers back in control of the decisions agents make, I changed our Claude agents to list the major engineering and product decisions before they implement a feature, and again afterward. The first list lets us change a decision we disagree with before the agent builds on it, and the second shows us what the agent decided while implementing.
+To put engineers back in control of the decisions agents make, I changed our Claude agents to list the major engineering and product decisions before they implement a feature, presenting at least two reasonable options per decision as a starting point, and again afterward. The first list lets us change a decision we disagree with before the agent builds on it, and the second shows us what the agent decided while implementing.
 
 To help us understand code faster, I made a diagramming skill that picks the right style out of about ten to explain code visually. I tell agents to use it whenever a diagram or table would explain something faster than paragraphs, as in this example of a payment handled by Stripe, a payment service.
 
